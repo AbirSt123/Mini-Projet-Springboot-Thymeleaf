@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Accueil</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="jumbotron bg-light p-5 rounded">
+        <h1 class="display-4">Bienvenue dans le Système de Gestion Scolaire</h1>
+        <p class="lead">Gérez efficacement les élèves, filières, cours et dossiers administratifs.</p>
+        <hr class="my-4">
+        <p>Utilisez le menu de navigation pour accéder aux différentes fonctionnalités.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-3 mb-3">
+      <div class="card text-center h-100">
+        <div class="card-header bg-info">
+          <h5 class="mb-0">Élèves</h5>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Gérer les inscriptions des élèves</p>
+          <a th:href="@{/eleves}" class="btn btn-info">Voir les élèves</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card text-center h-100">
+        <div class="card-header bg-success">
+          <h5 class="mb-0">Filières</h5>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Gérer les filières académiques</p>
+          <a th:href="@{/filieres}" class="btn btn-success">Voir les filières</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card text-center h-100">
+        <div class="card-header bg-warning">
+          <h5 class="mb-0">Cours</h5>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Gérer les cours et programmes</p>
+          <a th:href="@{/cours}" class="btn btn-warning">Voir les cours</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card text-center h-100">
+        <div class="card-header bg-secondary">
+          <h5 class="mb-0">Dossiers</h5>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Consulter les dossiers administratifs</p>
+          <a th:href="@{/eleves}" class="btn btn-secondary">Consulter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

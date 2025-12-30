@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Liste des Élèves</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Liste des Élèves</h2>
+    <a th:href="@{/eleves/new}" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Ajouter un élève
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Filière</th>
+            <th>Dossier</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="eleve : ${eleves}">
+            <td th:text="${eleve.id}"></td>
+            <td th:text="${eleve.nom}"></td>
+            <td th:text="${eleve.prenom}"></td>
+            <td>
+              <span th:if="${eleve.filiere != null}"
+                    th:text="${eleve.filiere.nom}">
+              </span>
+              <span th:unless="${eleve.filiere != null}"
+                    class="text-muted">Non affecté</span>
+            </td>
+            <td>
+              <span th:if="${eleve.dossier != null}"
+                    th:text="${eleve.dossier.numeroInscription}"
+                    class="badge bg-info">
+              </span>
+              <span th:unless="${eleve.dossier != null}"
+                    class="text-danger">Non créé</span>
+            </td>
+            <td>
+              <a th:href="@{/eleves/{id}(id=${eleve.id})}"
+                 class="btn btn-sm btn-info">Voir</a>
+              <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}"
+                 class="btn btn-sm btn-warning">Modifier</a>
+              <a th:href="@{/eleves/delete/{id}(id=${eleve.id})}"
+                 class="btn btn-sm btn-danger"
+                 onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élève ?')">
+                Supprimer
+              </a>
+            </td>
+          </tr>
+          <tr th:if="${eleves.empty}">
+            <td colspan="6" class="text-center text-muted">
+              Aucun élève enregistré
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

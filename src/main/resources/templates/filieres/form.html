@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title th:text="${title}">Formulaire Filière</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header" th:classappend="${filiere.id == null} ? 'bg-success' : 'bg-warning'">
+          <h5 class="mb-0 text-white" th:text="${filiere.id == null} ? 'Nouvelle Filière' : 'Modifier Filière'">
+            Formulaire Filière
+          </h5>
+        </div>
+        <div class="card-body">
+          <form th:action="@{/filieres}" th:object="${filiere}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+              <label for="code" class="form-label">Code</label>
+              <input type="text" class="form-control" id="code"
+                     th:field="*{code}" required
+                     placeholder="Ex: INFO, MAT, PHY">
+              <div class="invalid-feedback">
+                Veuillez saisir le code de la filière.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="nom" class="form-label">Nom</label>
+              <input type="text" class="form-control" id="nom"
+                     th:field="*{nom}" required
+                     placeholder="Ex: Informatique, Mathématiques">
+              <div class="invalid-feedback">
+                Veuillez saisir le nom de la filière.
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a th:href="@{/filieres}" class="btn btn-secondary me-md-2">Annuler</a>
+              <button type="submit" class="btn btn-primary">
+                <span th:text="${filiere.id == null} ? 'Créer' : 'Mettre à jour'"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title th:text="${title}">Formulaire Cours</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header" th:classappend="${cours.id == null} ? 'bg-success' : 'bg-warning'">
+          <h5 class="mb-0 text-white" th:text="${cours.id == null} ? 'Nouveau Cours' : 'Modifier Cours'">
+            Formulaire Cours
+          </h5>
+        </div>
+        <div class="card-body">
+          <form th:action="@{/cours}" th:object="${cours}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+              <label for="code" class="form-label">Code du cours</label>
+              <input type="text" class="form-control" id="code"
+                     th:field="*{code}" required
+                     placeholder="Ex: JAVA101, MAT201">
+              <div class="invalid-feedback">
+                Veuillez saisir le code du cours.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="intitule" class="form-label">Intitulé du cours</label>
+              <input type="text" class="form-control" id="intitule"
+                     th:field="*{intitule}" required
+                     placeholder="Ex: Programmation Java, Algèbre linéaire">
+              <div class="invalid-feedback">
+                Veuillez saisir l'intitulé du cours.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="filiere" class="form-label">Filière associée</label>
+              <select class="form-select" id="filiere" name="filiereId">
+                <option value="">-- Sélectionner une filière --</option>
+                <option th:each="filiere : ${filieres}"
+                        th:value="${filiere.id}"
+                        th:text="${filiere.nom}"
+                        th:selected="${cours.filiere != null and cours.filiere.id == filiere.id}">
+                </option>
+              </select>
+              <div class="form-text">
+                Le rattachement à une filière est optionnel mais recommandé.
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a th:href="@{/cours}" class="btn btn-secondary me-md-2">Annuler</a>
+              <button type="submit" class="btn btn-primary">
+                <span th:text="${cours.id == null} ? 'Créer' : 'Mettre à jour'"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

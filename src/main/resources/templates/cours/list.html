@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Liste des Cours</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Liste des Cours</h2>
+    <a th:href="@{/cours/new}" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Ajouter un cours
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Intitulé</th>
+            <th>Filière</th>
+            <th>Nombre d'élèves</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="c : ${cours}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.code}"></td>
+            <td th:text="${c.intitule}"></td>
+            <td>
+              <span th:if="${c.filiere != null}"
+                    th:text="${c.filiere.nom}"
+                    class="badge bg-success">
+              </span>
+              <span th:unless="${c.filiere != null}"
+                    class="text-muted">Non rattaché</span>
+            </td>
+            <td>
+              <span class="badge bg-info"
+                    th:text="${c.eleves.size()}">
+              </span> élèves
+            </td>
+            <td>
+              <a th:href="@{/cours/edit/{id}(id=${c.id})}"
+                 class="btn btn-sm btn-warning">Modifier</a>
+              <a th:href="@{/cours/delete/{id}(id=${c.id})}"
+                 class="btn btn-sm btn-danger"
+                 onclick="return confirm('Êtes-vous sûr ?')">
+                Supprimer
+              </a>
+            </td>
+          </tr>
+          <tr th:if="${cours.empty}">
+            <td colspan="6" class="text-center text-muted">
+              Aucun cours enregistré
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

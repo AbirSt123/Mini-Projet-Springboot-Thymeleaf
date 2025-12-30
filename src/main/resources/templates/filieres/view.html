@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Détails de la Filière</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Détails de la Filière</h2>
+    <div>
+      <a th:href="@{/filieres/edit/{id}(id=${filiere.id})}"
+         class="btn btn-warning">Modifier</a>
+      <a th:href="@{/filieres}" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Informations de la filière -->
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5>Informations de la Filière</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>ID :</strong> <span th:text="${filiere.id}"></span></p>
+              <p><strong>Code :</strong> <span th:text="${filiere.code}"></span></p>
+              <p><strong>Nom :</strong> <span th:text="${filiere.nom}"></span></p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Nombre d'élèves :</strong>
+                <span class="badge bg-info" th:text="${eleves.size()}"></span>
+              </p>
+              <p><strong>Nombre de cours :</strong>
+                <span class="badge bg-success" th:text="${cours.size()}"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des élèves -->
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-info text-white">
+          <h5>Élèves de cette filière</h5>
+        </div>
+        <div class="card-body">
+          <div th:if="${not eleves.empty}">
+            <ul class="list-group">
+              <li th:each="eleve : ${eleves}" class="list-group-item d-flex justify-content-between align-items-center">
+                <span th:text="${eleve.nom + ' ' + eleve.prenom}"></span>
+                <a th:href="@{/eleves/{id}(id=${eleve.id})}"
+                   class="btn btn-sm btn-outline-info">Voir</a>
+              </li>
+            </ul>
+          </div>
+          <div th:if="${eleves.empty}">
+            <p class="text-muted">Aucun élève dans cette filière.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liste des cours -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h5>Cours proposés</h5>
+        </div>
+        <div class="card-body">
+          <div th:if="${not cours.empty}">
+            <ul class="list-group">
+              <li th:each="c : ${cours}" class="list-group-item d-flex justify-content-between align-items-center">
+                <span th:text="${c.intitule + ' (' + c.code + ')'}"></span>
+                <a th:href="@{/cours}" class="btn btn-sm btn-outline-success">Voir</a>
+              </li>
+            </ul>
+          </div>
+          <div th:if="${cours.empty}">
+            <p class="text-muted">Aucun cours dans cette filière.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
